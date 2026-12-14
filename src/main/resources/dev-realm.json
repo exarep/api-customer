@@ -1,0 +1,69 @@
+{
+  "realm": "exarep",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      { "name": "customer-read", "description": "View customers" },
+      { "name": "customer-write", "description": "Create, change and delete customers" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "api-customer",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "portal-internal",
+      "name": "Exarep Internal Portal",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "email": "alice@exarep.example.com",
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Operator",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "alice", "temporary": false }],
+      "realmRoles": ["customer-read", "customer-write"]
+    },
+    {
+      "username": "bob",
+      "email": "bob@exarep.example.com",
+      "emailVerified": true,
+      "firstName": "Bob",
+      "lastName": "Viewer",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "bob", "temporary": false }],
+      "realmRoles": ["customer-read"]
+    },
+    {
+      "username": "carol",
+      "email": "carol@exarep.example.com",
+      "emailVerified": true,
+      "firstName": "Carol",
+      "lastName": "NoAccess",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "carol", "temporary": false }],
+      "realmRoles": []
+    }
+  ]
+}

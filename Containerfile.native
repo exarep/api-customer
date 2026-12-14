@@ -1,0 +1,8 @@
+# Native image. Build first with: ./mvnw package -Dnative
+FROM registry.access.redhat.com/hi/core-runtime:latest
+
+COPY --chown=65532:65532 --chmod=0755 target/*-runner /application
+
+EXPOSE 8080
+USER 65532
+ENTRYPOINT ["/application", "-Dquarkus.http.host=0.0.0.0"]

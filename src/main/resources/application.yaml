@@ -1,0 +1,48 @@
+quarkus:
+  banner:
+    enabled: false
+  http:
+    port: 8080
+  application:
+    name: api-customer
+  flyway:
+    migrate-at-start: true
+    locations: db/migration
+  hibernate-orm:
+    schema-management:
+      strategy: none
+  oidc:
+    application-type: service
+    client-id: api-customer
+  keycloak:
+    devservices:
+      realm-name: exarep
+      realm-path: dev-realm.json
+  smallrye-openapi:
+    info-title: Exarep Customer API
+    info-version: 1.0.0
+
+"%dev":
+  quarkus:
+    flyway:
+      locations: db/migration,db/testdata
+    keycloak:
+      devservices:
+        # Fixed port so portal-internal can sign in against this Keycloak in dev.
+        port: 8180
+
+"%test":
+  quarkus:
+    flyway:
+      locations: db/migration,db/testdata
+
+"%prod":
+  quarkus:
+    datasource:
+      jdbc:
+        url: ${DB_URL}
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+    oidc:
+      auth-server-url: ${OIDC_AUTH_SERVER_URL}
+      client-id: ${OIDC_CLIENT_ID}
