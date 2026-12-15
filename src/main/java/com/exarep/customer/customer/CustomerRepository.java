@@ -2,11 +2,12 @@ package com.exarep.customer.customer;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import io.quarkus.panache.common.Page;
-import io.quarkus.panache.common.Parameters;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 @ApplicationScoped
@@ -58,19 +59,19 @@ public class CustomerRepository implements PanacheRepositoryBase<CustomerEntity,
         return count(FROM + filter.where(), filter.parameters());
     }
 
-    private record Filter(String where, Parameters parameters) {
+    private record Filter(String where, Map<String, Object> parameters) {
     }
 
     private static Filter filter(Optional<CustomerType> type, Optional<String> search) {
         List<String> clauses = new ArrayList<>();
-        Parameters parameters = new Parameters();
+        Map<String, Object> parameters = new HashMap<>();
         type.ifPresent(t -> clauses.add(switch (t) {
             case INDIVIDUAL -> "type(c) = CustomerIndividual";
             case BUSINESS -> "type(c) = CustomerBusiness";
         }));
         search.ifPresent(s -> {
             clauses.add(DISPLAY_NAME + " like :search escape '\\'");
-            parameters.and("search", "%" + escapeLike(s.toLowerCase(Locale.ROOT)) + "%");
+            parameters.put("search", "%" + escapeLike(s.toLowerCase(Locale.ROOT)) + "%");
         });
         String where = clauses.isEmpty() ? "" : " where " + String.join(" and ", clauses);
         return new Filter(where, parameters);
