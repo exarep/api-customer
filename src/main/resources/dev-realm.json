@@ -43,7 +43,7 @@
       "lastName": "Operator",
       "enabled": true,
       "credentials": [{ "type": "password", "value": "alice", "temporary": false }],
-      "realmRoles": ["customer-read", "customer-write"]
+      "realmRoles": ["default-roles-exarep", "customer-read", "customer-write"]
     },
     {
       "username": "bob",
@@ -53,7 +53,7 @@
       "lastName": "Viewer",
       "enabled": true,
       "credentials": [{ "type": "password", "value": "bob", "temporary": false }],
-      "realmRoles": ["customer-read"]
+      "realmRoles": ["default-roles-exarep", "customer-read"]
     },
     {
       "username": "carol",
@@ -63,7 +63,7 @@
       "lastName": "NoAccess",
       "enabled": true,
       "credentials": [{ "type": "password", "value": "carol", "temporary": false }],
-      "realmRoles": []
+      "realmRoles": ["default-roles-exarep"]
     }
   ]
 }
